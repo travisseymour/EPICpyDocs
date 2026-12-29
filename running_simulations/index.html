@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://github.com/travisseymour/EPICpy/running_simulations/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Running Simulations - EPICpy Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Running Simulations";
+        var mkdocs_page_input_path = "running_simulations.md";
+        var mkdocs_page_url = "/travisseymour/EPICpy/running_simulations/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> EPICpy Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installing/">Installing EPICpy</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../epicpysimcomponents/">Simulation Components</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../epicinterface_windows/">EPICpy GUI Windows</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../epicinterface_options/">EPICpy GUI Options</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Running Simulations</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#run-menu">Run Menu</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#running-several-parameter-strings">Running Several Parameter Strings</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-parameter-grid">The Parameter Grid</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#parallel-and-sequential-runs">Parallel and Sequential Runs</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#simulation-data">Simulation Data</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#checking-your-installation">Checking Your Installation</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../simtools/">SimTools</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../example/">Example Simulation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../model_programming/">Model Programming</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../text_editor_for_epic_modeling/">Text Editors for EPCIpy</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../epicpy_development_setup/">EPICpy Development Setup</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../epicresources/">EPIC Resources</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../faq/">Frequently Asked Questions</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">EPICpy Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Running Simulations</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="running-simulations">Running Simulations</h1>
+<p>This page describes how to run several simulations at once, and what happens to their data. For the options that determine how long a simulation runs and how often the windows are updated, see <a href="../epicinterface_options/#runningmanaging-simulations">Running/Managing Simulations</a>.</p>
+<h2 id="run-menu">Run Menu</h2>
+<p><a href="../resources/images/menu_run.png"><img alt="Run Menu" src="../resources/images/menu_run_small.png" /></a></p>
+<ul>
+<li><strong>Allow Parallel Runs</strong>: If checked, runs with several parameter strings are done at the same time. See <a href="#parallel-and-sequential-runs">below</a>.</li>
+<li><strong>Overwrite Previous Data</strong>: If checked, the data of earlier runs is deleted when a new run starts. See <a href="#simulation-data">below</a>.</li>
+<li><strong>Run Settings</strong>: Opens the <a href="../epicinterface_options/#runningmanaging-simulations">Run Settings</a> dialog.</li>
+<li><strong>Run</strong>: Starts the simulation, or continues it if it is paused.</li>
+<li><strong>Run One Step</strong>: Runs a single 50 ms step.</li>
+<li><strong>Pause</strong> and <strong>Stop</strong>: Interrupt the simulation. A paused simulation can be continued, a stopped one can't.</li>
+<li><strong>Delete Datafile</strong>: Deletes the device's data file.</li>
+</ul>
+<p>The first two settings are on by default, and are remembered separately for each device.</p>
+<h2 id="running-several-parameter-strings">Running Several Parameter Strings</h2>
+<p>The <strong>Device Parameter String</strong> in <strong>Run&#10145;Run_Settings</strong> tells the device what to simulate. What it contains depends on the device. For the Choice Task it is the number of trials, the number of colors, the difficulty, and a note, e.g.:</p>
+<pre><code class="language-text">10 4 Easy Draft
+</code></pre>
+<p>Use square brackets to list alternatives, separated by <code>|</code>. EPICpy does a run for each combination. For example, this leads to 6 runs, 3 for each difficulty:</p>
+<pre><code class="language-text">10 4 [Easy|Hard] [r1|r2|r3]
+</code></pre>
+<p>If you selected several rule files in <strong>File&#10145;Compile_Rules</strong>, all combinations are run for each rule file.</p>
+<h2 id="the-parameter-grid">The Parameter Grid</h2>
+<p>If the runs you need aren't simply all combinations, choose <strong>Multiple</strong> instead of <strong>Single</strong> in <strong>Run&#10145;Run_Settings</strong>, and enter them in the grid:</p>
+<p><a href="../resources/images/dialog_run_settings_grid.png"><img alt="Parameter Grid" src="../resources/images/dialog_run_settings_grid_small.png" /></a></p>
+<ul>
+<li><strong>Add</strong> creates a new row, <strong>Delete</strong> removes the selected rows, and <strong>Clear</strong> removes all rows.</li>
+<li><strong>Rule</strong> is the rule file to use. A <code>*</code> stands for the currently loaded rule file. Double-click it to choose another file, or cancel the file dialog to go back to <code>*</code>.</li>
+<li><strong>Parameter String</strong> can be edited by double-clicking it. It can contain alternatives in square brackets as well.</li>
+<li><strong>Enabled</strong> determines whether the row is included when you choose <strong>Run&#10145;Run</strong>, so you can skip rows without deleting them.</li>
+</ul>
+<p>The grid is saved with the device. In the example above, the first three rows lead to 4 runs, and the last row is skipped.</p>
+<h2 id="parallel-and-sequential-runs">Parallel and Sequential Runs</h2>
+<p>If <strong>Run&#10145;Allow_Parallel_Runs</strong> is checked, the runs described above are done at the same time in separate processes. This is usually much faster when there are many or long runs.</p>
+<ul>
+<li>The view windows are not updated during parallel runs. The status bar shows how many runs have finished.</li>
+<li>Afterwards, the Info Output window lists the result of each run and the total time. The Normal Output and Trace Output windows only show the output of one of the runs.</li>
+<li><strong>Stop</strong> cancels the remaining runs. Parallel runs can't be paused.</li>
+</ul>
+<p>If it isn't checked, the runs are done one after another.</p>
+<p>A single run is always done in the normal way, whatever the setting. To watch your model in the view windows, use a parameter string without alternatives.</p>
+<h2 id="simulation-data">Simulation Data</h2>
+<p>Devices usually save their data in a file called <code>data_output.csv</code>, in the device's folder. The data of all runs you start together ends up in the same file.</p>
+<p>What happens to data that was already there depends on <strong>Run&#10145;Overwrite_Previous_Data</strong>:</p>
+<ul>
+<li>If it is checked (the default), the data file is deleted each time you choose <strong>Run&#10145;Run</strong>. <strong>To keep your data, uncheck this setting or copy the file first.</strong></li>
+<li>If it is not checked, new data is added to the end of the file. Use this to combine runs that you start separately.</li>
+</ul>
+<h2 id="checking-your-installation">Checking Your Installation</h2>
+<p>Use the items in <strong>Help&#10145;Tests</strong> to check whether EPICpy works properly on your computer. They run a copy of the Choice Task and open a summary of the results in your web browser.</p>
+<ul>
+<li><strong>Standard Run</strong>: Runs the task without encoders.</li>
+<li><strong>Encoder Run</strong>: Runs the task with a visual encoder that sometimes confuses colors, so the accuracy should be below 100%.</li>
+<li><strong>All Runs</strong>: Does both.</li>
+</ul>
+<p>The tests use a folder called <code>EPICpy</code> in your Documents folder, so they don't affect your own devices and data. If a device was loaded, it is loaded again when the tests are finished.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../epicinterface_options/" class="btn btn-neutral float-left" title="EPICpy GUI Options"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../simtools/" class="btn btn-neutral float-right" title="SimTools">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../epicinterface_options/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../simtools/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
