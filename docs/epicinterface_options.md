@@ -121,7 +121,7 @@ As the simulation runs, EPIC will draw any visual or auditory information being 
 
 - **After Every X Steps**: With X set to 1, this is essentially the normal mode of operation whereby the contents of the device display and EPIC's visual and perceptual processors are depicted in the view windows dynamically as the simulation progresses. This mode is slower than choosing **None During Run**. Larger values of X update the view windows less often, which is faster.
 - **After Every X Secs**: Updates the view windows at a time interval instead of after a number of steps.
-- **None During Run**: In this mode, view window updates are completely disabled. When the simulation ends, you _may_ see something drawn on the view windows, but only if there were objects represented in the corresponding processors when the simulation ended.
+- **None During Run**: In this mode, view window updates are completely disabled. The view windows are updated once, when the simulation is paused or ends.
 
 **Text Refresh**
 
