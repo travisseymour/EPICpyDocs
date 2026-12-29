@@ -40,17 +40,19 @@ In the default Choice Task device, each trial's visual fixation is accompanied b
 
 Note that Timbre and Content are grayed out because they cannot be disabled for sounds and speech, respectively.
 
+## Info Output Window
+
+The **Info Output Window** shows messages from EPICpy itself: the result of menu operations, warnings and errors, the progress of runs, and how long they took. E.g., this is the result of loading the Choice Task device and ruleset:
+
+[![Info Output Post Load](resources/images/info_output_post_load_small.png)](resources/images/info_output_post_load.png)
+
 ## Normal Output Window
 
-Then **Normal Output Window** is the primary source of information when using EPICpy. Text printed to this window conveys the output of various menu operations, e.g., this is the result of loading the Choice Task device and ruleset:
-
-[![Normal Output Post Load](resources/images/normal_output_post_load_small.png)](resources/images/normal_output_post_load.png)
-
-Any EPIClib or EPICapp errors, will also be printed to the Normal Output Window. E.g., the following results from a production rule formatting error:
+The **Normal Output Window** shows the output of the simulation itself, including text written by the device. Details of EPIClib errors are printed here as well. E.g., the following results from a production rule formatting error:
 
 [![Normal Output Rule Error](resources/images/normal_output_rule_error_small.png)](resources/images/normal_output_rule_error.png)
 
-While running a simulation, the Normal Output Window often displays a running trace of EPIC's Working Memories for each simulated 50ms step. E.g. (slowed down):
+After a run, the Normal Output Window contains a trace of EPIC's Working Memories for each simulated 50ms step. The following video was made with an earlier version of EPICpy, which could show this text during the run (slowed down):
 
 [![Normal Output WM Slowed](resources/video/normal_output_wm_slowed.gif)](resources/video/normal_output_wm_slowed.gif)
 
@@ -60,7 +62,7 @@ The **Trace Output Window** is used to monitor the detailed operation of various
 
 [![Trace Settings Dialog](resources/images/trace_settings_dialog_small.png)](resources/images/trace_settings_dialog.png)
 
-As a result, the following may be viewed during a simulation run (slowed down):
+As a result, text like the following is shown after a run (this video was also made with an earlier version, and is slowed down):
 
 [![Trace Output Slowed](resources/video/trace_output_slowed.gif)](resources/video/trace_output_slowed.gif)
 
@@ -79,6 +81,8 @@ By default, the window layout of EPICapp is as follows and appears on the first 
 If this layout is altered by closing, moving, or resizing windows, **_when no device is loaded_**, the default window layout will be updated and remembered when EPICapp is next loaded. To return to the default layout, use the menu option **Windows&#10145;Restore Default Layout** and then close EPICpy without loading a device.
 
 If the layout is altered by closing, moving, or resizing windows **_while a device is loaded_**, then that layout will be reinstated the next time that device is loaded. Again, to restore the default layout for a particular device, just load that device, choose **Windows&#10145;Restore Default Layout**, then either close EPICpy or load a different device to store that device's window settings anew.
+
+If you closed a window and want it back without changing the rest of the layout, use the corresponding item in the **Windows** menu, e.g., **Windows&#10145;Restore Stats Output**.
 
 E.g., the following is an example custom layout for the Choice Task device:
 

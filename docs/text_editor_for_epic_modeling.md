@@ -8,11 +8,13 @@ There are dozens of good programmers text editors. The reason I'm mentioning the
 
 However, with syntax highlighting enabled, the same text would appear like this:
 
-[![Rule Text Without Highlighting](resources/images/editor_rules_with_highlighting.png)](resources/images/editor_rules_with_highlighting.png)
+[![Rule Text With Highlighting](resources/images/editor_rules_with_highlighting.png)](resources/images/editor_rules_with_highlighting.png)
 
 This is much easier to read and results in fewer errors of various kinds.
 
 Below are instructions for installing text editors for which I have already created syntax-highlighting definitions for. They are cross-platform and free to use unless otherwise noted.
+
+The files used below are also available in the [EPICpyRuleSyntax](https://github.com/travisseymour/EPICpyRuleSyntax) repository.
 
 ## Pulsar Text Editor (Formerly Atom)
 
@@ -119,11 +121,37 @@ You _may_ need to start and then close BBEdit for the following instructions to 
 
 Open up any .prs file, it should automatically be detected as a production-rule file, and you should see colorful syntax highlighting!
 
-## PyCharm IDE
+<hr/>
 
-<mark>working on it...</mark>
+## VSCode and VSCodium (<mark>The Editor I Use!</mark>)
 
-## VSCode and VSCodium IDE
+You can download [VSCode](https://code.visualstudio.com/) or [VSCodium](https://vscodium.com/) (the free and open source version of VSCode).
 
-<mark>working on it...</mark>
+### Set Up VSCode or VSCodium to Syntax-Highlight EPIC Rule Files
 
+Open a terminal, download the syntax-highlighting files, and go to the folder for this editor:
+
+```bash
+git clone https://github.com/travisseymour/EPICpyRuleSyntax
+cd EPICpyRuleSyntax/editors/vscode_vscodium
+```
+
+Then use the command that matches your editor:
+
+```bash
+# VSCode
+code --install-extension epicrules-syntax-vscode.vsix
+
+# VSCodium
+codium --install-extension epicrules-syntax-vscode.vsix
+
+# VSCode installed with Flatpak
+flatpak run com.visualstudio.code --install-extension epicrules-syntax-vscode.vsix
+
+# VSCodium installed with Flatpak
+flatpak run com.vscodium.codium --install-extension epicrules-syntax-vscode.vsix
+```
+
+### Try it
+
+Open up any .prs file, and you should see colorful syntax highlighting!

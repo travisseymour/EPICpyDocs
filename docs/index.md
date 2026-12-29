@@ -41,7 +41,7 @@ EPICLib module is not generally usable on its own and so David Kieras created EP
 * Create a file containing If-Then style production rules, that embody a hypothesized task performance strategy, and load it into the simulation environment.
 * Set various simulation settings (how many trials to run, how often to update text output information, how often to update graphical output information, which EPIC sub-systems to trace during simulation, device parameters, and rule breakpoints)
 
-Once the simulation has been started and completed, the task device usually saves a representation of the simulated task's data on disk for later analysis. The device also may print rudimentary summary data to text output screen. EPIC includes routines to compute basic descriptive statistics and basic [goodness-of-fit](https://en.wikipedia.org/wiki/Goodness_of_fit) indicators such as correlation, slope, [RMSE](https://en.wikipedia.org/wiki/Root-mean-square_deviation), and R^2. Of course, device programmers are free to write any additional statistics or goodness-of-fit routines they'd like. These routines can sometimes be in service of device logic (e.g., chaining device state if performance falls below some threshold), they are often used for simple post-simulation indications of whether a model is performing according to expectation (e.g., too many errors, or unexpectedly slow). More sophisticated analyses are typically done outside EPICapp using separate statistics software (e.g., [R](https://en.wikipedia.org/wiki/RStudio), [SPSS](https://en.wikipedia.org/wiki/SPSS), [JASP](https://jasp-stats.org/), [SAS](https://en.wikipedia.org/wiki/SAS_(software)), [STATA](https://en.wikipedia.org/wiki/Stata), etc.).
+Once the simulation has been started and completed, the task device usually saves a representation of the simulated task's data on disk for later analysis. The device also may print rudimentary summary data to text output screen. EPIC includes routines to compute basic descriptive statistics and basic [goodness-of-fit](https://en.wikipedia.org/wiki/Goodness_of_fit) indicators such as correlation, slope, [RMSE](https://en.wikipedia.org/wiki/Root-mean-square_deviation), and R^2. Of course, device programmers are free to write any additional statistics or goodness-of-fit routines they'd like. These routines can sometimes be in service of device logic (e.g., chaining device state if performance falls below some threshold), they are often used for simple post-simulation indications of whether a model is performing according to expectation (e.g., too many errors, or unexpectedly slow). More sophisticated analyses are typically done outside EPICapp using separate statistics software (e.g., [R](https://en.wikipedia.org/wiki/RStudio), [SPSS](https://en.wikipedia.org/wiki/SPSS), [JASP](https://jasp-stats.org/), [SAS](https://en.wikipedia.org/wiki/SAS_%28software%29), [STATA](https://en.wikipedia.org/wiki/Stata), etc.).
 
 The biggest advantage of using EPICapp to run model simulations is its speed. Because all components (EPICLib, task devices, and perceptual encoders) are written in the highly efficient C++ language and compiled to machine code, EPICapp simulations are extremely fast.
 
@@ -102,7 +102,7 @@ Because EPICpy devices and encoders are now just text-based Python code files, i
 
 #### EPICpy GUI written in Python
 
-The EPICpy GUI application itself is written in Python. This means that if one desires to actually alter the operation of the EPICpy interface, they are free to do so. However, this would require setting up the EPICpy development environment on your computer. Running such an updated version of EPICpy would be easy, but compiling your changes back into a cross-platform executable will take further steps and knowledge. If you want to do this, see the appropriate "**EPICpy Development Environment**" section on the [Installing EPICpy](installing.md) page.
+The EPICpy GUI application itself is written in Python. This means that if one desires to actually alter the operation of the EPICpy interface, they are free to do so. However, this would require setting up the EPICpy development environment on your computer. Running such an updated version of EPICpy would be easy, but compiling your changes back into a cross-platform executable will take further steps and knowledge. If you want to do this, see the [EPICpy Development Setup](epicpy_development_setup.md) page.
 
 #### EPICpy allows use of Python statistical and graphing
 
@@ -126,30 +126,32 @@ Although we don't recommend programming full data analyses at the end of each si
 
 #### EPICpy is Cross Platform
 
-EPICpy was developed by Travis L. Seymour, PhD on the [Debian-bsed](https://ubuntu.com/) Linux operating system (as well as variants such as [Linux Mint](https://linuxmint.com/) and [Pop!_OS](https://pop.system76.com/)). To facilitate the installation and use of EPICpy across platforms, we are using the [uv](https://docs.astral.sh/uv/) system for automatically running Python applications in isolated environments. After users install [uv](https://docs.astral.sh/uv/) itself, it's a single command across operating systems to install EPICpy. However, because EPICLib itself is compiled, there are some limitations: It can only be installed and run under Python versions 3.10-3.13. Once [uv](https://docs.astral.sh/uv/) and the needed version of Python are installed, EPICpy should install and run on either of these three operating systems. For detailed installation instructions, please see the corresponding section on the [Installing EPICpy](installing.md) page.
+EPICpy was developed by Travis L. Seymour, PhD on the [Debian-bsed](https://ubuntu.com/) Linux operating system (as well as variants such as [Linux Mint](https://linuxmint.com/) and [Pop!_OS](https://pop.system76.com/)). To facilitate the installation and use of EPICpy across platforms, we are using the [uv](https://docs.astral.sh/uv/) system for automatically running Python applications in isolated environments. After users install [uv](https://docs.astral.sh/uv/) itself, it's a single command across operating systems to install EPICpy. However, because EPICLib itself is compiled, there are some limitations: It can only be installed and run under Python versions 3.11-3.15 (Python 3.15 requires MacOS 14 or later). Once [uv](https://docs.astral.sh/uv/) and the needed version of Python are installed, EPICpy should install and run on any of these three operating systems. For detailed installation instructions, please see the corresponding section on the [Installing EPICpy](installing.md) page.
 
 Thus, EPICpy can be used on Linux, MacOS (Intel and Apple CPUs), and Windows based computers.
 
 #### Other New Features in EPICpy
 
 (in no particular order)
-* Dark/Light Mode Toggle
+* Dark/Light Mode (follows your operating system's setting)
 * Background Images For View Windows (not useful for modeling, but great for talks and demonstrations)
-* Text and Stats Output Window Content Exporting (as text, html, markdown and odf)
+* Output Window Content Exporting (Normal and Trace Output as text, Stats Output as html)
 * Device load triggers automatic load of last ruleset used with that device
-* One-Button Reinstatement of Previous Modeling Session (i.e., device, rules, encoders)
+* Quick Reinstatement of Previous Modeling Sessions (i.e., device, rules, encoders) Using **File&#10145;Load_Recent_Device**
 * Automatically Remembers and Reinstates Dimensions of all Dialog Windows.
 * Automatically Reinstates GUI Settings and Parameters For Each Device (including all window positions and sizes)
-* Ability to Load and Run Multiple Rulesets Sequentially
-* Ability to Add Parameters to the Device Condition String to enable parametric model runs (e.g., `10 [Easy|Hard]` would run 10 trials of the Easy condition and then 10 trial of the Hard condition.)
+* Ability to Load and Run Multiple Rulesets
+* [Parameter Grid](running_simulations.md#the-parameter-grid) for Running Many Combinations of Parameters and Rulesets
+* [Tools](simtools.md) for Viewing Which Rules Fired and When EPIC's Processors Were Active
+* Ability to Add Parameters to the Device Condition String to enable parametric model runs (e.g., `10 [Easy|Hard]` would run 10 trials of the Easy condition and 10 trials of the Hard condition), either one after another or in parallel
 * Adjustable Application Font Size
 * Adjustable Detail for Sound and Speech Object Display (e.g., determine which attributes of the `Speech_word` class to show on the perceptual output window)
 * EPICLib is now fixed to the 2016 release.
 * Access to Some Device Configuration from the GUI (e.g., device programmer might expose toggle for showing debug information, or altering device operation)
-* Added Window-Management Facilities (e.g., Double-clicking output window brings all windows to front, Minimize all windows, Show all windows, Restore Default Layout)
+* A Single Window With Panels That Can Be Moved, Resized, Detached, Closed, and Restored (see the **Windows** menu)
 * It is Now Possible to **UN**load perceptual encoders. Unloaded encoders will not be re-loaded during subsequent session reloads.
 
 
 ---
 
-Aug 31 2025 6:05pm
+Dec 28 2026

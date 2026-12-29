@@ -20,7 +20,9 @@ The EPICpy Application contains both an interface to EPIC architecture (copied d
 
 Notice that there are 3 windows for Vision, and 3 windows for Audition. For each modality, there is the Physical window (a depiction of what's on the task-device display screen), a Sensory Window (a depiction of what information is currently being represented within EPIC's sensory processors), and a Perceptual Window (a depiction of what information is currently represented within EPIC's perceptual processors).
 
-There is also the **Normal Output** window that shows most information about the simulation status, errors, etc. It also shows a continual trace of the current contents of EPIC's Working Memory (updated every 50 ms) while a simulation is running.
+The **Info Output** window shows messages from EPICpy about the simulation status, errors, etc.
+
+The **Normal Output** window shows text written by the device, and a trace of the contents of EPIC's Working Memory for every 50 ms step of the simulation.
 
 The **Trace Output** window shows detailed trace information for various EPIC processors, but only if they are enabled in the settings. By default, no trace information will be displayed.
 

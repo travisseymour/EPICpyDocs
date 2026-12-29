@@ -1,6 +1,6 @@
 # EPICpy Simulation Example
 
-EPICpy comes with 2 sample devices, a [Donders-style Choice Task](resources/articles/modern_mental_chronometry_meyer_et_al_1998.pdf), and a device based on the [Experiment 5 paradigm from Findlay (1997)](resources/articles/findlay_1997_saccade_target_selection_during_visual_search.pdf). Please note that these devices are for demonstration purposes only and the production rules provided may not represent serious psychological models of human performance (especially the Choice Task device).
+The [sample devices for EPICpy](installing.md) include a [Donders-style Choice Task](resources/articles/modern_mental_chronometry_meyer_et_al_1998.pdf), and a device based on the [Experiment 5 paradigm from Findlay (1997)](resources/articles/findlay_1997_saccade_target_selection_during_visual_search.pdf). Please note that these devices are for demonstration purposes only and the production rules provided may not represent serious psychological models of human performance (especially the Choice Task device).
 
 Consider the Choice Task.
 
@@ -47,9 +47,9 @@ To run this model and see how well it fits (i.e., matches) our human data, we ne
 1. Start EPICpy
 2. Use **File&#10145;Load_Device** to load the Choice Task device (**choice_device.py**)
 3. Use **File&#10145;Compile_Rules** load the Choice Task Visual-Manual ruleset (**choicetask_rules_VM**)
-4.Press **Run&#10145;Run_Settings** to set up the device condition string to match the conditions under which our human data were collected. This would require the string `"80 4 Easy [r1|r2|r3|r4|r5|r6|r7|r8|r9|r10]"`, which indicates 80 trials per simulated run, a maximum of 4 possible colors, the Easy condition (stimulus always in screen center), and 10 runs named r1...r10 in the datafile.
-4. On the **Run_Settings** dialog, press the **Delete_Current_Device_Datafile** button to clear the data file (in case there already some data from a previous run).
-5. Use **Run&#10145;Run** to start the simulation (this will take some time to run, even on faster machines unless you disable put the **RUN_SETTINGS** in fast-mode (only update text output and view windows *after* the run finishes)).
+4. Use **Run&#10145;Run_Settings** to set up the device condition string to match the conditions under which our human data were collected. This would require the string `"80 4 Easy [r1|r2|r3|r4|r5|r6|r7|r8|r9|r10]"`, which indicates 80 trials per simulated run, a maximum of 4 possible colors, the Easy condition (stimulus always in screen center), and 10 runs named r1...r10 in the datafile.
+5. On the **Run_Settings** dialog, press the **Delete_Datafile** button to clear the data file (in case there is already some data from a previous run). This isn't needed if **Run&#10145;Overwrite_Previous_Data** is checked.
+6. Use **Run&#10145;Run** to start the simulation. This will take some time to run, even on faster machines. To speed it up, first press **Run continuously at maximum rate without display or text refresh** on the **Run_Settings** dialog, so that the text output and view windows are only updated *after* the run finishes.
 
 [![First Video](resources/video/choice_vid_one.gif)](resources/video/choice_vid_one.gif)
 
@@ -93,9 +93,9 @@ For example, we might make these changes to the rules:
 
 ![New Motor Approach](resources/images/choice_rule_change_2b.png)
 
-You can edit the currently loaded ruleset in any text editor. Right-clicking on the Normal Output window and selecting "**Edit Production Rule File**" will open the currently selected rules in your system's default editor for .prs text files. Once you are finished editing the ruleset and have saved it to disk (don't forget this step), use **File&#10145;Recompile_Rules**. Alternatively, you could choose **File&#10145;Reload_Last_Session**, which would reload both the device and the ruleset. 
+You can edit the currently loaded ruleset in any text editor. Right-clicking on the Normal Output window and selecting "**Edit Production Rule File**" will open the currently selected rules in a text editor (see [Editing Rule Files](epicinterface_options.md#editing-rule-files)). Once you are finished editing the ruleset and have saved it to disk (don't forget this step), use **File&#10145;Recompile_Rules**. Alternatively, you could choose the device from **File&#10145;Load_Recent_Device**, which would reload both the device and the ruleset. 
 
-Note that the data for the previous run is still within data_output.csv, so we need to clear out the data file in the **Run_Settings** dialog. Finally, we run the new model to see the modified fit using **Run&#10145;Run**.
+Note that the data for the previous run is still within data_output.csv, so unless **Run&#10145;Overwrite_Previous_Data** is checked, we need to clear out the data file in the **Run_Settings** dialog. Finally, we run the new model to see the modified fit using **Run&#10145;Run**.
 
 [![First Video](resources/video/choice_vid_two.gif)](resources/video/choice_vid_two.gif)
 

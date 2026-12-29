@@ -12,6 +12,8 @@
 
 ## Various Published Uses of EPIC
 
+[Kieras, D. E. and Meyer, D. E.  (2026). Covert‑attention shifting superseded: Simple visual search explained by a computational cognitive architecture with early vision limitations, eye movements, and task strategies (pp. 33-76).](resources/articles/covert_attention_shifting_superseded_kieras_and_meyer_2026.pdf)
+
 [Kieras, D. E. (2019). Visual Search Without Selective Attention: A Cognitive Architecture Account. Topics in Cognitive Science, 11, (pp. 222-239).](resources/articles/kieras2019_visual_search_without_selective_attention.pdf)
 
 [Kieras, D. E., Hornoff, A. J. (2014). Towards Accurate and Practical Predictive Models of Active-Vision-Based Visual Search. Proceedings of The CHI2014 Conference on Human Factors in Computing Systems (pp. 3875-3884).](resources/articles/KierasHornof2014.pdf)

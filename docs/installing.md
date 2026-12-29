@@ -1,19 +1,19 @@
-# Installing EPICpy (and EpicCoder rule editor)
+# Installing EPICpy
 
 ### <font color="blue">**Operating System Requirements**</font>
 
 Although we have not tested widely, EPICpy seems to work as expected in the following contexts:
 
 - Windows 10-11
-- MacOS Monteray-Ventura (Both Intel and ARM based chips)
-- Linux: Debian/Unbuntu based distributions version 20.04 and later
+- MacOS 12 (Monterey) and later (Both Intel and ARM based chips)
+- Linux: Debian/Ubuntu based distributions version 20.04 and later
 - Linux: Fedora version 42+
 
 > Other Linux distributions will likely work properly if they are relatively recent, but only Debian/Ubuntu and Fedora is actively tested.
 
 ### <font color="blue">**Installing Prerequisites**</font>
 
-Installing these applications requires the following utilities to be installed on your computer:
+Installing EPICpy requires the following utilities to be installed on your computer:
 
 - curl
 - git
@@ -107,67 +107,70 @@ ls
 dir
 ```
 
-### <font color="blue">Downloading EPICpy and EpicCoder</font>
+### <font color="blue">**Downloading EPICpy**</font>
 
-To install `EPICpy` and `EpicCoder` manually, first make sure you have working versions of curl, git, and `uv`.
-
+First make sure you have working versions of `git` and `uv` (see above).
 
 #### Install EPICpy
 
 Open a terminal window and type this:
 
 ```bash
+uv tool install git+https://www.github.com/travisseymour/EPICpy.git
+```
+
+EPICpy supports Python versions **3.11-3.15** on Linux, Windows, and MacOS (Python 3.15 requires MacOS 14 or later). If you don't have a supported version, `uv` will download one automatically. If you'd prefer to choose the version yourself, add it to the command:
+
+```bash
 uv tool install git+https://www.github.com/travisseymour/EPICpy.git --python 3.13
 ```
 
-The "3.13" in the command above instructs uv to use any existing version of Python 3.13 you have installed on your system, and to otherwise download and install Python 3.13 automatically. As of the moment this document was written, EPICpy only supports Python versions **3.10-3.13**. You can specify any of these versions. We will try to release versions of EPICpy compatible with new versions of Python as they are released.
-
 > Additional Step For **Ubuntu/Debian Linux** Users:
 
-Run this command, or EPICpy will give you and error when you first try to run the application.
+Run this command, or EPICpy will give you an error when you first try to run the application.
 ```bash
 sudo apt install libxcb-cursor0
 ```
 
-#### Install EpicCoder
+> Additional Step For **Windows** Users:
 
-`EpicCoder` is less picky about which Python version you use. To install it, just run this:
+If EPICpy fails to run due to missing libraries, install them directly from Microsoft: [https://aka.ms/vs/17/release/vc_redist.x64.exe](https://aka.ms/vs/17/release/vc_redist.x64.exe)
 
-```bash
-uv tool install git+https://www.github.com/travisseymour/epiccoder.git
-```
+#### Testing Your Installation
 
-however, if you wish to specify a Python version, you can:
-
-```bash
-uv tool install git+https://www.github.com/travisseymour/epiccoder.git --python 3.13
-```
-
-**Testing Your Installations**
-
-
-To ensure that `EPICpy` correctly installed, try running it:
+To ensure that `EPICpy` is correctly installed, try running it:
 
 ```bash
 epicpy
 ```
 
+The first launch after installing can take a few minutes, especially on MacOS or in a virtual machine. The splash screen shows what EPICpy is doing. Later launches are much faster.
+
 If you see the EPICpy graphical interface, it worked!
 
-To ensure that `EpicCoder` correctly installed, try running it (you may have to open a new terminal if EPICpy is still running):
+#### If EPICpy Doesn't Start
+
+Run this command in a terminal to see any error messages:
 
 ```bash
-epiccoder
+epicpy-debug
 ```
 
-If you see the EpicCoder graphical interface, it worked!
+Also look for these files in the EPICpy config folder (`Documents\epicpy` on Windows, `~/.config/epicpy` on Linux and MacOS):
+
+- `epicpy_error.log`: errors that prevented EPICpy from starting.
+- `epicpy_crash.log`: details of the last crash, if EPICpy was launched without a terminal. It is normally empty.
+
+#### Choose a Text Editor
+
+You will need a text editor to read and edit rule files and devices. See [Text Editors for EPIC Modeling](text_editor_for_epic_modeling.md) for editors that can color EPIC's production rules.
 
 ### <font color="blue">**Running EPIC Simulations**</font>
 
-**IMPORTANT**: If you just installed `EPICpy` and `EpicCoder`, then you have the latest version. However, if you installed EPICpy or EpicCoder on your own machine during a previous session, you want to make sure you check for updates before running these tools.
+**IMPORTANT**: If you just installed `EPICpy`, then you have the latest version. However, if you installed it during a previous session, you want to make sure you check for updates before running it.
 
 ```bash
-uv tool upgrade EPICpy epiccoder
+uv tool upgrade epicpy
 ```
 
 Now, run a simulation:
@@ -179,4 +182,4 @@ Now, run a simulation:
     - `File🡆CompileRules` and then locate your rules file. A rules file is a text file like `choicetask_rules_VM.prs`
 - To **run** a model, you'll need to do:
     - `Run🡆Run`
-- Try to run the Choice task simulation with the "VM" rules 3 times in a row. If you do not see the colorful graph at the end, you may not have the Stats Window open. In the menu, select `Windows🡆ShowStatsWindow`.
+- Try to run the Choice task simulation with the "VM" rules 3 times, by entering `10 4 Easy [r1|r2|r3]` as the Device Parameter String in `Run🡆RunSettings`. If you do not see the colorful graph at the end, you may not have the Stats Window open. In the menu, select `Windows🡆RestoreStatsOutput`.

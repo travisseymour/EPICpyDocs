@@ -6,6 +6,8 @@ nav:
   - Simulation Components: epicpysimcomponents.md
   - EPICpy GUI Windows: epicinterface_windows.md
   - EPICpy GUI Options: epicinterface_options.md
+  - Running Simulations: running_simulations.md
+  - SimTools: simtools.md
   - Example Simulation: example.md
   - Model Programming: model_programming.md
   - Text Editors for EPCIpy: text_editor_for_epic_modeling.md
